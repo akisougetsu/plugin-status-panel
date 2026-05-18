@@ -1,0 +1,22 @@
+# Refer https://docs.halo.run/developer-guide/plugin/basics/manifest
+
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  # The name defines how the plugin is invoked, A unique name
+  name: plugin-status-panel
+spec:
+  enabled: true
+  requires: ">=2.23.0"
+  author:
+    name: akisougetsu
+    website: https://github.com/akisougetsu
+  logo: logo.png
+  homepage: https://github.com/akisougetsu/plugin-status-panel#readme
+  repo: https://github.com/akisougetsu/plugin-status-panel
+  issues: https://github.com/akisougetsu/plugin-status-panel/issues
+  displayName: "plugin-status-panel"
+  description: "plugin-status-panel - Halo 插件"
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/akisougetsu/plugin-status-panel/blob/main/LICENSE"
