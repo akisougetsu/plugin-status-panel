@@ -3,5 +3,5 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'plugin-plugin-status-panel'
+rootProject.name = 'plugin-status-panel'
 include 'ui'

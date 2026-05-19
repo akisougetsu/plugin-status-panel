@@ -6,19 +6,17 @@ export default definePlugin({
   components: {},
   routes: [
     {
-      parentName: 'Root',
+      parentName: 'OverviewRoot',
       route: {
-        path: '/example',
-        name: 'Example',
-        component: () => import(/* webpackChunkName: "HomeView" */ './views/HomeView.vue'),
+        path: '/metrics',
+        name: 'Metrics',
+        component: () => import('./views/MetricsView.vue'),
         meta: {
-          title: '示例页面',
-          searchable: true,
+          title: '系统状态',
           menu: {
-            name: '示例页面',
-            group: '示例分组',
+            name: '系统状态',
             icon: markRaw(IconPlug),
-            priority: 0,
+            priority: 1,
           },
         },
       },
