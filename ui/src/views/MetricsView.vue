@@ -37,6 +37,13 @@ const history = ref({
   diskUsage: [] as number[]
 })
 
+const heapChartEl = ref<HTMLElement | null>(null)
+const nonHeapChartEl = ref<HTMLElement | null>(null)
+const threadsChartEl = ref<HTMLElement | null>(null)
+const r2dbcChartEl = ref<HTMLElement | null>(null)
+const httpChartEl = ref<HTMLElement | null>(null)
+const diskChartEl = ref<HTMLElement | null>(null)
+
 const chartInstances = {
   heap: null as echarts.ECharts | null,
   nonHeap: null as echarts.ECharts | null,
@@ -177,6 +184,7 @@ const refreshData = async () => {
 
   updateHistory()
   updateCharts()
+  resizeCharts()
   loading.value = false
 }
 
@@ -255,9 +263,8 @@ const getBaseOption = (legendData: string[]) => ({
 })
 
 const initCharts = () => {
-  const heapEl = document.getElementById('heap-chart')
-  if (heapEl) {
-    chartInstances.heap = echarts.init(heapEl)
+  if (heapChartEl.value) {
+    chartInstances.heap = echarts.init(heapChartEl.value)
     chartInstances.heap.setOption({
       ...getBaseOption(['已用', '当前可用']),
       color: ['#3b82f6', '#10b981'],
@@ -293,9 +300,8 @@ const initCharts = () => {
     })
   }
 
-  const nonHeapEl = document.getElementById('nonheap-chart')
-  if (nonHeapEl) {
-    chartInstances.nonHeap = echarts.init(nonHeapEl)
+  if (nonHeapChartEl.value) {
+    chartInstances.nonHeap = echarts.init(nonHeapChartEl.value)
     chartInstances.nonHeap.setOption({
       ...getBaseOption(['已用', '当前可用']),
       color: ['#8b5cf6', '#10b981'],
@@ -331,9 +337,8 @@ const initCharts = () => {
     })
   }
 
-  const threadsEl = document.getElementById('threads-chart')
-  if (threadsEl) {
-    chartInstances.threads = echarts.init(threadsEl)
+  if (threadsChartEl.value) {
+    chartInstances.threads = echarts.init(threadsChartEl.value)
     chartInstances.threads.setOption({
       ...getBaseOption(['活动线程', '守护线程']),
       color: ['#f59e0b', '#6366f1'],
@@ -362,9 +367,8 @@ const initCharts = () => {
     })
   }
 
-  const r2dbcEl = document.getElementById('r2dbc-chart')
-  if (r2dbcEl) {
-    chartInstances.r2dbc = echarts.init(r2dbcEl)
+  if (r2dbcChartEl.value) {
+    chartInstances.r2dbc = echarts.init(r2dbcChartEl.value)
     chartInstances.r2dbc.setOption({
       ...getBaseOption(['活动连接', '总连接', '空闲连接']),
       color: ['#2563eb', '#64748b', '#10b981'],
@@ -400,9 +404,8 @@ const initCharts = () => {
     })
   }
 
-  const httpEl = document.getElementById('http-chart')
-  if (httpEl) {
-    chartInstances.http = echarts.init(httpEl)
+  if (httpChartEl.value) {
+    chartInstances.http = echarts.init(httpChartEl.value)
     chartInstances.http.setOption({
       ...getBaseOption(['请求总数', '错误请求']),
       color: ['#10b981', '#ef4444'],
@@ -431,9 +434,8 @@ const initCharts = () => {
     })
   }
 
-  const diskEl = document.getElementById('disk-chart')
-  if (diskEl) {
-    chartInstances.disk = echarts.init(diskEl)
+  if (diskChartEl.value) {
+    chartInstances.disk = echarts.init(diskChartEl.value)
     chartInstances.disk.setOption({
       ...getBaseOption(['磁盘使用率']),
       color: ['#0ea5e9'],
@@ -524,10 +526,19 @@ const updateCharts = () => {
   }
 }
 
+const resizeCharts = () => Object.values(chartInstances).forEach(c => c?.resize())
+const nextFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+const handleResize = () => resizeCharts()
+
 onMounted(async () => {
-  await refreshData()
   await nextTick()
+  await nextFrame()
   initCharts()
+  await nextFrame()
+  resizeCharts()
+  await refreshData()
+  await nextFrame()
+  resizeCharts()
   timer = setInterval(refreshData, 3000)
   window.addEventListener('resize', handleResize)
 })
@@ -537,8 +548,6 @@ onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
   Object.values(chartInstances).forEach(c => c?.dispose())
 })
-
-const handleResize = () => Object.values(chartInstances).forEach(c => c?.resize())
 
 const formatBytes = (bytes: number) => {
   if (bytes === 0 || bytes === undefined || bytes === -1) return 'N/A'
@@ -633,7 +642,7 @@ const formatUptime = (seconds: number) => {
             <VDescriptionItem label="当前可用">{{ formatBytes(heapMemory.committed) }}</VDescriptionItem>
             <VDescriptionItem label="最大">{{ formatBytes(heapMemory.max) }}</VDescriptionItem>
           </VDescription>
-          <div id="heap-chart" class="chart-box"></div>
+          <div ref="heapChartEl" id="heap-chart" class="chart-box"></div>
         </VCard>
 
         <VCard title="内存: 非堆">
@@ -642,7 +651,7 @@ const formatUptime = (seconds: number) => {
             <VDescriptionItem label="当前可用">{{ formatBytes(nonHeapMemory.committed) }}</VDescriptionItem>
             <VDescriptionItem label="最大">{{ formatBytes(nonHeapMemory.max) }}</VDescriptionItem>
           </VDescription>
-          <div id="nonheap-chart" class="chart-box"></div>
+          <div ref="nonHeapChartEl" id="nonheap-chart" class="chart-box"></div>
         </VCard>
       </div>
 
@@ -656,7 +665,7 @@ const formatUptime = (seconds: number) => {
                 <VDescriptionItem label="线程峰值">{{ threadsInfo.peak }}</VDescriptionItem>
               </VDescription>
             </div>
-            <div id="threads-chart" class="chart-box"></div>
+            <div ref="threadsChartEl" id="threads-chart" class="chart-box"></div>
           </div>
         </VCard>
 
@@ -670,7 +679,7 @@ const formatUptime = (seconds: number) => {
                 <VDescriptionItem label="最大连接">{{ r2dbcInfo.max }}</VDescriptionItem>
               </VDescription>
             </div>
-            <div id="r2dbc-chart" class="chart-box"></div>
+            <div ref="r2dbcChartEl" id="r2dbc-chart" class="chart-box"></div>
           </div>
         </VCard>
       </div>
@@ -686,7 +695,7 @@ const formatUptime = (seconds: number) => {
                 <VDescriptionItem label="错误请求">{{ httpInfo.errorCount }}</VDescriptionItem>
               </VDescription>
             </div>
-            <div id="http-chart" class="chart-box"></div>
+            <div ref="httpChartEl" id="http-chart" class="chart-box"></div>
           </div>
         </VCard>
 
@@ -700,7 +709,7 @@ const formatUptime = (seconds: number) => {
                 <VDescriptionItem label="使用率">{{ diskInfo.usage.toFixed(1) }}%</VDescriptionItem>
               </VDescription>
             </div>
-            <div id="disk-chart" class="chart-box"></div>
+            <div ref="diskChartEl" id="disk-chart" class="chart-box"></div>
           </div>
         </VCard>
       </div>
