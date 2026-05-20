@@ -81,48 +81,23 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
 
 <template>
   <VCard title="R2DBC 连接池">
-    <div class="flex-layout">
-      <div class="side-stats">
-        <VDescription :columns="1">
-          <VDescriptionItem label="活动连接">{{ info.active }}</VDescriptionItem>
-          <VDescriptionItem label="总计连接">{{ info.total }}</VDescriptionItem>
-          <VDescriptionItem label="空闲连接">{{ info.idle }}</VDescriptionItem>
-          <VDescriptionItem label="最大连接">{{ info.max }}</VDescriptionItem>
-        </VDescription>
-      </div>
-      <div class="chart-box">
-        <MetricChart :option="chartOption" />
-      </div>
+    <VDescription :columns="4" class="mb-4">
+      <VDescriptionItem label="活动连接">{{ info.active }}</VDescriptionItem>
+      <VDescriptionItem label="总计连接">{{ info.total }}</VDescriptionItem>
+      <VDescriptionItem label="空闲连接">{{ info.idle }}</VDescriptionItem>
+      <VDescriptionItem label="最大连接">{{ info.max }}</VDescriptionItem>
+    </VDescription>
+    <div class="chart-box">
+      <MetricChart :option="chartOption" />
     </div>
   </VCard>
 </template>
 
-<style lang="scss" scoped>
-.flex-layout {
-  display: flex;
-  gap: 24px;
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-  }
-}
-
-.side-stats {
-  min-width: 140px;
-  border-right: 1px solid #f3f4f6;
-  padding-right: 16px;
-
-  @media (max-width: 640px) {
-    border-right: none;
-    border-bottom: 1px solid #f3f4f6;
-    padding-right: 0;
-    padding-bottom: 16px;
-  }
-}
-
+<style scoped>
 .chart-box {
-  flex: 1;
   height: 240px;
-  min-width: 0;
+}
+.mb-4 {
+  margin-bottom: 16px;
 }
 </style>

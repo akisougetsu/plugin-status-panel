@@ -24,14 +24,25 @@ watch(() => props.option, (newOption) => {
   chartInstance?.setOption(newOption)
 }, { deep: true })
 
+let resizeObserver: ResizeObserver | null = null
+
 onMounted(async () => {
   await nextTick()
   initChart()
+  
+  if (chartEl.value) {
+    resizeObserver = new ResizeObserver(() => {
+      resizeChart()
+    })
+    resizeObserver.observe(chartEl.value)
+  }
+  
   window.addEventListener('resize', resizeChart)
 })
 
 onUnmounted(() => {
   window.removeEventListener('resize', resizeChart)
+  resizeObserver?.disconnect()
   chartInstance?.dispose()
 })
 

@@ -73,47 +73,22 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
 
 <template>
   <VCard title="线程状态">
-    <div class="flex-layout">
-      <div class="side-stats">
-        <VDescription :columns="1">
-          <VDescriptionItem label="活动线程">{{ info.live }}</VDescriptionItem>
-          <VDescriptionItem label="守护线程">{{ info.daemon }}</VDescriptionItem>
-          <VDescriptionItem label="线程峰值">{{ info.peak }}</VDescriptionItem>
-        </VDescription>
-      </div>
-      <div class="chart-box">
-        <MetricChart :option="chartOption" />
-      </div>
+    <VDescription :columns="3" class="mb-4">
+      <VDescriptionItem label="活动线程">{{ info.live }}</VDescriptionItem>
+      <VDescriptionItem label="守护线程">{{ info.daemon }}</VDescriptionItem>
+      <VDescriptionItem label="线程峰值">{{ info.peak }}</VDescriptionItem>
+    </VDescription>
+    <div class="chart-box">
+      <MetricChart :option="chartOption" />
     </div>
   </VCard>
 </template>
 
-<style lang="scss" scoped>
-.flex-layout {
-  display: flex;
-  gap: 24px;
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-  }
-}
-
-.side-stats {
-  min-width: 140px;
-  border-right: 1px solid #f3f4f6;
-  padding-right: 16px;
-
-  @media (max-width: 640px) {
-    border-right: none;
-    border-bottom: 1px solid #f3f4f6;
-    padding-right: 0;
-    padding-bottom: 16px;
-  }
-}
-
+<style scoped>
 .chart-box {
-  flex: 1;
   height: 240px;
-  min-width: 0;
+}
+.mb-4 {
+  margin-bottom: 16px;
 }
 </style>

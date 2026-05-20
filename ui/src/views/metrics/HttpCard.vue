@@ -73,48 +73,23 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
 
 <template>
   <VCard title="HTTP 请求统计">
-    <div class="flex-layout">
-      <div class="side-stats">
-        <VDescription :columns="1">
-          <VDescriptionItem label="请求总数">{{ info.count }}</VDescriptionItem>
-          <VDescriptionItem label="总计耗时">{{ info.totalTime.toFixed(2) }}s</VDescriptionItem>
-          <VDescriptionItem label="最大耗时">{{ info.maxTime.toFixed(2) }}s</VDescriptionItem>
-          <VDescriptionItem label="错误请求">{{ info.errorCount }}</VDescriptionItem>
-        </VDescription>
-      </div>
-      <div class="chart-box">
-        <MetricChart :option="chartOption" />
-      </div>
+    <VDescription :columns="4" class="mb-4">
+      <VDescriptionItem label="请求总数">{{ info.count }}</VDescriptionItem>
+      <VDescriptionItem label="总计耗时">{{ info.totalTime.toFixed(2) }}s</VDescriptionItem>
+      <VDescriptionItem label="最大耗时">{{ info.maxTime.toFixed(2) }}s</VDescriptionItem>
+      <VDescriptionItem label="错误请求">{{ info.errorCount }}</VDescriptionItem>
+    </VDescription>
+    <div class="chart-box">
+      <MetricChart :option="chartOption" />
     </div>
   </VCard>
 </template>
 
-<style lang="scss" scoped>
-.flex-layout {
-  display: flex;
-  gap: 24px;
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-  }
-}
-
-.side-stats {
-  min-width: 140px;
-  border-right: 1px solid #f3f4f6;
-  padding-right: 16px;
-
-  @media (max-width: 640px) {
-    border-right: none;
-    border-bottom: 1px solid #f3f4f6;
-    padding-right: 0;
-    padding-bottom: 16px;
-  }
-}
-
+<style scoped>
 .chart-box {
-  flex: 1;
   height: 240px;
-  min-width: 0;
+}
+.mb-4 {
+  margin-bottom: 16px;
 }
 </style>

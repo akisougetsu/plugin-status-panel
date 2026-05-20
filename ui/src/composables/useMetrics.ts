@@ -146,7 +146,7 @@ export function useMetrics() {
       diskFree, diskTotal,
       filesOpen, filesMax,
       classesLoaded,
-      httpSuccess, httpError
+      httpTotal, httpSuccess
     ] = await Promise.all([
       fetchMetric('jvm.gc.pause'),
       fetchMetric('process.uptime'),
@@ -172,8 +172,8 @@ export function useMetrics() {
       fetchMetric('process.files.open'),
       fetchMetric('process.files.max'),
       fetchMetric('jvm.classes.loaded'),
-      fetchMetric('http.server.requests', ['outcome:SUCCESS']),
-      fetchMetric('http.server.requests', ['outcome:SERVER_ERROR'])
+      fetchMetric('http.server.requests'),
+      fetchMetric('http.server.requests', ['outcome:SUCCESS'])
     ])
 
     gcInfo.value = {
@@ -232,16 +232,16 @@ export function useMetrics() {
       loaded: getStatistic(classesLoaded, 'VALUE')
     }
 
+    const totalCount = getStatistic(httpTotal, 'COUNT')
+    const totalTime = getStatistic(httpTotal, 'TOTAL_TIME')
+    const totalMax = getStatistic(httpTotal, 'MAX')
     const successCount = getStatistic(httpSuccess, 'COUNT')
-    const successTotalTime = getStatistic(httpSuccess, 'TOTAL_TIME')
-    const successMaxTime = getStatistic(httpSuccess, 'MAX')
-    const errorCount = getStatistic(httpError, 'COUNT')
 
     httpInfo.value = {
-      count: successCount,
-      totalTime: successTotalTime,
-      maxTime: successMaxTime,
-      errorCount: errorCount
+      count: totalCount,
+      totalTime: totalTime,
+      maxTime: totalMax,
+      errorCount: Math.max(0, totalCount - successCount)
     }
 
     updateHistory()
