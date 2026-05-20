@@ -7,6 +7,7 @@ import { useMetrics } from '@/composables/useMetrics'
 import GcCard from './metrics/GcCard.vue'
 import ProcessCard from './metrics/ProcessCard.vue'
 import SystemCard from './metrics/SystemCard.vue'
+import CpuCard from './metrics/CpuCard.vue'
 import MemoryCard from './metrics/MemoryCard.vue'
 import ThreadCard from './metrics/ThreadCard.vue'
 import R2dbcCard from './metrics/R2dbcCard.vue'
@@ -52,6 +53,15 @@ onMounted(() => {
         <GcCard :info="gcInfo" />
         <ProcessCard :info="processInfo" />
         <SystemCard :disk-info="diskInfo" :file-info="fileInfo" :class-info="classInfo" />
+      </div>
+
+      <div class="grid-1-col">
+        <CpuCard 
+          :info="processInfo"
+          :history-time="history.time"
+          :history-system-cpu="history.systemCpu"
+          :history-process-cpu="history.processCpu"
+        />
       </div>
 
       <div class="grid-2-col">
@@ -137,6 +147,12 @@ onMounted(() => {
   @media (max-width: 1024px) {
     grid-template-columns: 1fr;
   }
+}
+
+.grid-1-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
 .animate-spin {

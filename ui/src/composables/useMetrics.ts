@@ -84,7 +84,9 @@ export function useMetrics() {
     r2dbcIdle: [] as number[],
     httpCount: [] as number[],
     httpErrorCount: [] as number[],
-    diskUsage: [] as number[]
+    diskUsage: [] as number[],
+    systemCpu: [] as number[],
+    processCpu: [] as number[]
   })
 
   const fetchMetric = async (name: string, tags: string[] = []) => {
@@ -128,6 +130,8 @@ export function useMetrics() {
     history.value.httpCount.push(httpInfo.value.count)
     history.value.httpErrorCount.push(httpInfo.value.errorCount)
     history.value.diskUsage.push(Number(diskInfo.value.usage.toFixed(2)))
+    history.value.systemCpu.push(Number((processInfo.value.systemCpu * 100).toFixed(2)))
+    history.value.processCpu.push(Number((processInfo.value.processCpu * 100).toFixed(2)))
 
     if (history.value.time.length > historyLimit) {
       Object.keys(history.value).forEach(key => {
