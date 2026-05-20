@@ -29,7 +29,7 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
     }
   },
   legend: {
-    data: ['系统 CPU', '进程 CPU'],
+    data: ['系统使用率', '进程使用率'],
     top: 0,
     right: 0,
     itemWidth: 10,
@@ -57,7 +57,7 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
   color: ['#ef4444', '#3b82f6'],
   series: [
     { 
-      name: '系统 CPU', 
+      name: '系统使用率', 
       type: 'line', 
       smooth: true, 
       showSymbol: false, 
@@ -70,7 +70,7 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
       } 
     },
     { 
-      name: '进程 CPU', 
+      name: '进程使用率', 
       type: 'line', 
       smooth: true, 
       showSymbol: false, 
