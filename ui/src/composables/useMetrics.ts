@@ -150,7 +150,8 @@ export function useMetrics() {
       diskFree, diskTotal,
       filesOpen, filesMax,
       classesLoaded,
-      httpTotal, httpSuccess
+      httpTotal, httpSuccess,
+      pidData
     ] = await Promise.all([
       fetchMetric('jvm.gc.pause'),
       fetchMetric('process.uptime'),
@@ -177,7 +178,8 @@ export function useMetrics() {
       fetchMetric('process.files.max'),
       fetchMetric('jvm.classes.loaded'),
       fetchMetric('http.server.requests'),
-      fetchMetric('http.server.requests', ['outcome:SUCCESS'])
+      fetchMetric('http.server.requests', ['outcome:SUCCESS']),
+      axiosInstance.get('/apis/console.api.plugin-status-panel.halo.run/v1alpha1/pid').then(r => r.data).catch(() => ({ pid: '******' }))
     ])
 
     gcInfo.value = {
@@ -191,7 +193,7 @@ export function useMetrics() {
       processCpu: getStatistic(pCpu, 'VALUE'),
       systemCpu: getStatistic(sCpu, 'VALUE'),
       cpuCores: getStatistic(cores, 'VALUE'),
-      pid: processInfo.value.pid
+      pid: pidData.pid
     }
 
     heapMemory.value = {

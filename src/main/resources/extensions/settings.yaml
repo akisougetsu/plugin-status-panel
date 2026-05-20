@@ -1,0 +1,14 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: plugin-status-panel-settings
+spec:
+  forms:
+    - group: basic
+      label: 基础设置
+      formSchema:
+        - $formkit: switch
+          name: showPid
+          label: 显示进程 ID
+          help: 是否在状态面板中显示当前 Halo 进程的 PID（仅限超级管理员可见）
+          value: false

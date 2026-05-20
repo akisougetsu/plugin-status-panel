@@ -17,6 +17,8 @@ spec:
   issues: https://github.com/akisougetsu/plugin-status-panel/issues
   displayName: "系统状态面板"
   description: "一个显示系统当前状态的简单插件，基于 Spring Boot Actuator。"
+  settingName: "plugin-status-panel-settings"
+  configMapName: "plugin-status-panel-configmap"
   license:
     - name: "GPL-3.0"
       url: "https://github.com/akisougetsu/plugin-status-panel/blob/main/LICENSE"
