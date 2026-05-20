@@ -29,7 +29,7 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
     }
   },
   legend: {
-    data: ['系统使用率', '进程使用率'],
+    data: ['系统', '进程'],
     top: 0,
     right: 0,
     itemWidth: 10,
@@ -57,7 +57,7 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
   color: ['#ef4444', '#3b82f6'],
   series: [
     { 
-      name: '系统使用率', 
+      name: '系统', 
       type: 'line', 
       smooth: true, 
       showSymbol: false, 
@@ -70,7 +70,7 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
       } 
     },
     { 
-      name: '进程使用率', 
+      name: '进程', 
       type: 'line', 
       smooth: true, 
       showSymbol: false, 
@@ -89,8 +89,8 @@ const chartOption = computed<echarts.EChartsOption>(() => ({
 <template>
   <VCard title="CPU 使用率">
     <VDescription :columns="3" class="mb-4">
-      <VDescriptionItem label="系统使用率">{{ (info.systemCpu * 100).toFixed(2) }}%</VDescriptionItem>
-      <VDescriptionItem label="进程使用率">{{ (info.processCpu * 100).toFixed(2) }}%</VDescriptionItem>
+      <VDescriptionItem label="系统">{{ (info.systemCpu * 100).toFixed(2) }}%</VDescriptionItem>
+      <VDescriptionItem label="进程">{{ (info.processCpu * 100).toFixed(2) }}%</VDescriptionItem>
     </VDescription>
     <div class="chart-box">
       <MetricChart :option="chartOption" />
